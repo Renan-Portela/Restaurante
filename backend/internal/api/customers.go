@@ -118,7 +118,7 @@ func DeleteCustomer(w http.ResponseWriter, r *http.Request) {
 
 	// Check if customer has orders
 	var count int
-	err := database.DB.QueryRow("SELECT COUNT(*) FROM pedidos WHERE cliente_id = ?", id).Scan(&count)
+	err = database.DB.QueryRow("SELECT COUNT(*) FROM pedidos WHERE cliente_id = ?", id).Scan(&count)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
