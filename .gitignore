@@ -1,0 +1,22 @@
+# Binaries
+*.exe
+*.test
+*.out
+vendor/
+
+# Database
+*.db
+*.db-journal
+*.db-wal
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.local

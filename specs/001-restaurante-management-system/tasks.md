@@ -9,10 +9,14 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 [P] Create backend and frontend directory structure per implementation plan
-- [ ] T002 Initialize Go project with `go mod init restaurante` in backend/
-- [ ] T003 [P] Create basic `index.html` with navigation placeholder in frontend/
-- [ ] T004 [P] Create empty `styles.css` in frontend/css/ and `app.js` in frontend/js/
+- [x]
+ T001 [P] Create backend and frontend directory structure per implementation plan
+- [x]
+ T002 Initialize Go project with `go mod init restaurante` in backend/
+- [x]
+ T003 [P] Create basic `index.html` with navigation placeholder in frontend/
+- [x]
+ T004 [P] Create empty `styles.css` in frontend/css/ and `app.js` in frontend/js/
 
 ---
 
@@ -20,12 +24,18 @@
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-- [ ] T005 Implement SQLite connection manager with WAL mode in backend/internal/database/db.go
-- [ ] T006 Create database migration script for `pratos`, `clientes`, `pedidos`, and `pedido_itens` tables
-- [ ] T007 [P] Implement base Chi router and server startup in backend/cmd/server/main.go
-- [ ] T008 [P] Define Go structs for all entities in backend/internal/models/
-- [ ] T009 Create reusable Fetch API wrapper in frontend/js/api.js
-- [ ] T010 Implement central state management object in frontend/js/app.js
+- [x]
+ T005 Implement SQLite connection manager with WAL mode in backend/internal/database/db.go
+- [x]
+ T006 Create database migration script for `pratos`, `clientes`, `pedidos`, and `pedido_itens` tables
+- [x]
+ T007 [P] Implement base Chi router and server startup in backend/cmd/server/main.go
+- [x]
+ T008 [P] Define Go structs for all entities in backend/internal/models/
+- [x]
+ T009 Create reusable Fetch API wrapper in frontend/js/api.js
+- [x]
+ T010 Implement central state management object in frontend/js/app.js
 
 **Checkpoint**: Foundation ready - database and base API structure are functional.
 
@@ -37,14 +47,22 @@
 
 **Independent Test**: Create, edit, and search for a dish/customer via UI; verify DB updates.
 
-- [ ] T011 [P] [US1] Implement CRUD handlers for Dishes in backend/internal/api/dishes.go
-- [ ] T012 [P] [US1] Implement CRUD handlers for Customers in backend/internal/api/customers.go
-- [ ] T013 [US1] Register Dish and Customer routes in backend/internal/api/routes.go
-- [ ] T014 [US1] Create Dish management component (list/table) in frontend/js/components/dishes.js
-- [ ] T015 [US1] Create Customer management component (list/table) in frontend/js/components/customers.js
-- [ ] T016 [P] [US1] Implement dynamic search filtering for Dish table in frontend/js/components/dishes.js
-- [ ] T017 [P] [US1] Implement dynamic search filtering for Customer table in frontend/js/components/customers.js
-- [ ] T018 [US1] Add Add/Edit forms for Dishes and Customers with pre-population logic
+- [x]
+ T011 [P] [US1] Implement CRUD handlers for Dishes in backend/internal/api/dishes.go
+- [x]
+ T012 [P] [US1] Implement CRUD handlers for Customers in backend/internal/api/customers.go
+- [x]
+ T013 [US1] Register Dish and Customer routes in backend/internal/api/routes.go
+- [x]
+ T014 [US1] Create Dish management component (list/table) in frontend/js/components/dishes.js
+- [x]
+ T015 [US1] Create Customer management component (list/table) in frontend/js/components/customers.js
+- [x]
+ T016 [P] [US1] Implement dynamic search filtering for Dish table in frontend/js/components/dishes.js
+- [x]
+ T017 [P] [US1] Implement dynamic search filtering for Customer table in frontend/js/components/customers.js
+- [x]
+ T018 [US1] Add Add/Edit forms for Dishes and Customers with pre-population logic
 
 **Checkpoint**: User Story 1 complete - Catalog and customer management is fully functional.
 
@@ -56,13 +74,20 @@
 
 **Independent Test**: Finalize an order; verify invoice total, dish availability check, and customer order count increment.
 
-- [ ] T019 [US2] Implement Order creation handler with transaction logic in backend/internal/api/orders.go
-- [ ] T020 [US2] Add logic to prevent ordering unavailable dishes in backend/internal/api/orders.go
-- [ ] T021 [US2] Implement automatic `total_pedidos` increment for customers in backend/internal/api/orders.go
-- [ ] T022 [US2] Create Order registration UI with customer/dish selection in frontend/js/components/order_form.js
-- [ ] T023 [US2] Implement pre-finalization order summary in frontend/js/components/order_form.js
-- [ ] T024 [P] [US2] Create Invoice display component in frontend/js/components/invoice.js
-- [ ] T025 [US2] Add Order history view for specific customers in frontend/js/components/customer_history.js
+- [x]
+ T019 [US2] Implement Order creation handler with transaction logic in backend/internal/api/orders.go
+- [x]
+ T020 [US2] Add logic to prevent ordering unavailable dishes in backend/internal/api/orders.go
+- [x]
+ T021 [US2] Implement automatic `total_pedidos` increment for customers in backend/internal/api/orders.go
+- [x]
+ T022 [US2] Create Order registration UI with customer/dish selection in frontend/js/components/order_form.js
+- [x]
+ T023 [US2] Implement pre-finalization order summary in frontend/js/components/order_form.js
+- [x]
+ T024 [P] [US2] Create Invoice display component in frontend/js/components/invoice.js
+- [x]
+ T025 [US2] Add Order history view for specific customers in frontend/js/components/customer_history.js
 
 **Checkpoint**: User Story 2 complete - Orders can be processed and history is tracked.
 
@@ -74,12 +99,18 @@
 
 **Independent Test**: Filter revenue by date range; verify ranking accuracy against order data.
 
-- [ ] T026 [US3] Implement Categorized Dishes report endpoint in backend/internal/api/reports.go
-- [ ] T027 [US3] Implement Best-Selling and Active-Customer ranking endpoint in backend/internal/api/reports.go
-- [ ] T028 [US3] Implement Revenue calculation endpoint with date range filtering in backend/internal/api/reports.go
-- [ ] T029 [P] [US3] Create Out-of-Stock report view in frontend/js/components/reports/out_of_stock.js
-- [ ] T030 [P] [US3] Create Rankings view in frontend/js/components/reports/rankings.js
-- [ ] T031 [US3] Create Revenue report UI with date pickers in frontend/js/components/reports/revenue.js
+- [x]
+ T026 [US3] Implement Categorized Dishes report endpoint in backend/internal/api/reports.go
+- [x]
+ T027 [US3] Implement Best-Selling and Active-Customer ranking endpoint in backend/internal/api/reports.go
+- [x]
+ T028 [US3] Implement Revenue calculation endpoint with date range filtering in backend/internal/api/reports.go
+- [x]
+ T029 [P] [US3] Create Out-of-Stock report view in frontend/js/components/reports/out_of_stock.js
+- [x]
+ T030 [P] [US3] Create Rankings view in frontend/js/components/reports/rankings.js
+- [x]
+ T031 [US3] Create Revenue report UI with date pickers in frontend/js/components/reports/revenue.js
 
 **Checkpoint**: User Story 3 complete - All business reports are available.
 
@@ -89,11 +120,16 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T032 [P] Verify constitution compliance (Confirmation dialogs on all DELETE/PUT actions)
-- [ ] T033 [P] Implement global error notification system in frontend/js/app.js
-- [ ] T034 [P] Apply responsive CSS styling to the Dashboard and all tables in frontend/css/styles.css
-- [ ] T035 [P] Add input validation for all forms (Backend + Frontend)
-- [ ] T036 Update Quickstart guide with final deployment notes in specs/001-restaurante-management-system/quickstart.md
+- [x]
+ T032 [P] Verify constitution compliance (Confirmation dialogs on all DELETE/PUT actions)
+- [x]
+ T033 [P] Implement global error notification system in frontend/js/app.js
+- [x]
+ T034 [P] Apply responsive CSS styling to the Dashboard and all tables in frontend/css/styles.css
+- [x]
+ T035 [P] Add input validation for all forms (Backend + Frontend)
+- [x]
+ T036 Update Quickstart guide with final deployment notes in specs/001-restaurante-management-system/quickstart.md
 
 ---
 
