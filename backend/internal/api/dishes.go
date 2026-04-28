@@ -65,7 +65,11 @@ func CreateDish(w http.ResponseWriter, r *http.Request) {
 
 func UpdateDish(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
-	id, _ := strconv.Atoi(idStr)
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid dish ID", http.StatusBadRequest)
+		return
+	}
 
 	var d models.Prato
 	if err := json.NewDecoder(r.Body).Decode(&d); err != nil {
@@ -73,7 +77,7 @@ func UpdateDish(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	_, err := database.DB.Exec("UPDATE pratos SET nome=?, preco=?, ingredientes=?, categoria=?, disponibilidade=? WHERE id=?",
+	_, err = database.DB.Exec("UPDATE pratos SET nome=?, preco=?, ingredientes=?, categoria=?, disponibilidade=? WHERE id=?",
 		d.Nome, d.Preco, d.Ingredientes, d.Categoria, d.Disponibilidade, id)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -85,9 +89,13 @@ func UpdateDish(w http.ResponseWriter, r *http.Request) {
 
 func DeleteDish(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
-	id, _ := strconv.Atoi(idStr)
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid dish ID", http.StatusBadRequest)
+		return
+	}
 
-	_, err := database.DB.Exec("DELETE FROM pratos WHERE id=?", id)
+	_, err = database.DB.Exec("DELETE FROM pratos WHERE id=?", id)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return

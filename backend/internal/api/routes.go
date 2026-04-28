@@ -15,11 +15,13 @@ func RegisterRoutes(r *chi.Mux) {
 		r.Route("/customers", func(r chi.Router) {
 			r.Get("/", GetCustomers)
 			r.Post("/", CreateCustomer)
+			r.Get("/{id}", GetCustomerByID)
 			r.Put("/{id}", UpdateCustomer)
 			r.Delete("/{id}", DeleteCustomer)
 		})
 		r.Route("/orders", func(r chi.Router) {
 			r.Post("/", CreateOrder)
+			r.Get("/history/{id}", GetOrderHistory)
 		})
 		r.Route("/reports", func(r chi.Router) {
 			r.Get("/categories", GetCategoriesReport)

@@ -24,7 +24,7 @@ export const api = {
             body: JSON.stringify(data)
         });
         if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
-        return response.json();
+        return response.status === 204 ? null : response.json();
     },
 
     async delete(endpoint) {
@@ -32,6 +32,6 @@ export const api = {
             method: 'DELETE'
         });
         if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
-        return response.json();
+        return response.status === 204 ? null : response.json();
     }
 };

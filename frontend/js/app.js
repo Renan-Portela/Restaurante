@@ -4,7 +4,8 @@ class State {
             dishes: [],
             customers: [],
             orders: [],
-            currentView: 'dashboard'
+            currentView: 'dashboard',
+            params: {}
         };
         this.listeners = [];
     }
@@ -27,6 +28,9 @@ export const state = new State();
 
 import { Dishes } from './components/dishes.js';
 import { Customers } from './components/customers.js';
+import { OrderForm } from './components/order_form.js';
+import { Reports } from './components/reports.js';
+import { CustomerHistory } from './components/customer_history.js';
 import './components/dish_form.js';
 import './components/customer_form.js';
 
@@ -46,8 +50,12 @@ function renderNav() {
     `;
 }
 
-window.setView = (view) => {
-    state.setState({ currentView: view });
+window.setView = (view, params = {}) => {
+    state.setState({ currentView: view, params: params });
+};
+
+window.viewCustomerHistory = (id) => {
+    window.setView('customer_history', { customerId: id });
 };
 
 state.subscribe(async (data) => {
@@ -64,6 +72,9 @@ state.subscribe(async (data) => {
             break;
         case 'reports':
             app.innerHTML = await Reports.render();
+            break;
+        case 'customer_history':
+            app.innerHTML = await CustomerHistory.render(data.params.customerId);
             break;
         case 'dashboard':
             app.innerHTML = `

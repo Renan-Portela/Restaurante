@@ -42,9 +42,13 @@ export const Dishes = {
     }
 };
 
+let searchTimeout;
 window.searchDishes = async (query) => {
-    const dishes = await api.get(`/dishes?q=${query}`);
-    document.querySelector('#dishes-table tbody').innerHTML = Dishes.renderRows(dishes);
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(async () => {
+        const dishes = await api.get(`/dishes?q=${encodeURIComponent(query)}`);
+        document.querySelector('#dishes-table tbody').innerHTML = Dishes.renderRows(dishes);
+    }, 300);
 };
 
 window.deleteDish = async (id) => {

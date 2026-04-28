@@ -19,12 +19,13 @@ func main() {
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 
+	// Register API Routes
+	api.RegisterRoutes(r)
+
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("Restaurante API is running"))
 	})
 
 	log.Println("Server starting on :8080")
 	http.ListenAndServe(":8080", r)
-}
-Serve(":8080", r)
 }

@@ -5,6 +5,9 @@ import (
 	"net/http"
 	"restaurante/internal/database"
 	"restaurante/internal/models"
+	"strconv"
+
+	"github.com/go-chi/chi/v5"
 )
 
 func CreateOrder(w http.ResponseWriter, r *http.Request) {
@@ -76,4 +79,36 @@ func CreateOrder(w http.ResponseWriter, r *http.Request) {
 
 	w.WriteHeader(http.StatusCreated)
 	json.NewEncoder(w).Encode(map[string]interface{}{"id": pedidoID, "total": total})
+}
+
+func GetOrderHistory(w http.ResponseWriter, r *http.Request) {
+	idStr := chi.URLParam(r, "id")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid customer ID", http.StatusBadRequest)
+		return
+	}
+
+	rows, err := database.DB.Query(`
+		SELECT id, data_hora, valor_total, status 
+		FROM pedidos 
+		WHERE cliente_id = ? 
+		ORDER BY data_hora DESC`, id)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer rows.Close()
+
+	var history []models.Pedido
+	for rows.Next() {
+		var p models.Pedido
+		if err := rows.Scan(&p.ID, &p.DataHora, &p.ValorTotal, &p.Status); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		history = append(history, p)
+	}
+
+	json.NewEncoder(w).Encode(history)
 }

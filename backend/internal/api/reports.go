@@ -18,7 +18,10 @@ func GetCategoriesReport(w http.ResponseWriter, r *http.Request) {
 	report := make(map[string][]string)
 	for rows.Next() {
 		var cat, name string
-		rows.Scan(&cat, &name)
+		if err := rows.Scan(&cat, &name); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		report[cat] = append(report[cat], name)
 	}
 	json.NewEncoder(w).Encode(report)
@@ -26,31 +29,45 @@ func GetCategoriesReport(w http.ResponseWriter, r *http.Request) {
 
 func GetRankingsReport(w http.ResponseWriter, r *http.Request) {
 	// Top selling dishes
-	dishRows, _ := database.DB.Query(`
+	dishRows, err := database.DB.Query(`
 		SELECT p.nome, SUM(pi.quantidade) as total
 		FROM pratos p
 		JOIN pedido_itens pi ON p.id = pi.prato_id
 		GROUP BY p.id
 		ORDER BY total DESC LIMIT 5`)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
 	defer dishRows.Close()
 
 	var topDishes []map[string]interface{}
 	for dishRows.Next() {
 		var name string
 		var total int
-		dishRows.Scan(&name, &total)
+		if err := dishRows.Scan(&name, &total); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		topDishes = append(topDishes, map[string]interface{}{"name": name, "total": total})
 	}
 
 	// Active customers
-	custRows, _ := database.DB.Query("SELECT nome, total_pedidos FROM clientes ORDER BY total_pedidos DESC LIMIT 5")
+	custRows, err := database.DB.Query("SELECT nome, total_pedidos FROM clientes ORDER BY total_pedidos DESC LIMIT 5")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
 	defer custRows.Close()
 
 	var topCustomers []map[string]interface{}
 	for custRows.Next() {
 		var name string
 		var total int
-		custRows.Scan(&name, &total)
+		if err := custRows.Scan(&name, &total); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		topCustomers = append(topCustomers, map[string]interface{}{"name": name, "total": total})
 	}
 
@@ -71,7 +88,10 @@ func GetOutOfStockReport(w http.ResponseWriter, r *http.Request) {
 	var dishes []models.Prato
 	for rows.Next() {
 		var d models.Prato
-		rows.Scan(&d.Nome, &d.Categoria)
+		if err := rows.Scan(&d.Nome, &d.Categoria); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		dishes = append(dishes, d)
 	}
 	json.NewEncoder(w).Encode(dishes)
@@ -81,7 +101,7 @@ func GetRevenueReport(w http.ResponseWriter, r *http.Request) {
 	start := r.URL.Query().Get("start")
 	end := r.URL.Query().Get("end")
 
-	query := "SELECT SUM(valor_total) FROM pedidos"
+	query := "SELECT COALESCE(SUM(valor_total), 0) FROM pedidos"
 	var total float64
 	var err error
 
@@ -93,7 +113,8 @@ func GetRevenueReport(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err != nil {
-		total = 0 // If no orders found
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
 
 	json.NewEncoder(w).Encode(map[string]interface{}{"total_revenue": total})

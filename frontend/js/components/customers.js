@@ -34,6 +34,7 @@ export const Customers = {
                 <td>${c.email}</td>
                 <td>${c.total_pedidos}</td>
                 <td>
+                    <button onclick="window.viewCustomerHistory(${c.id})">History</button>
                     <button onclick="window.editCustomer(${c.id})">Edit</button>
                     <button onclick="window.deleteCustomer(${c.id})">Delete</button>
                 </td>
@@ -42,9 +43,13 @@ export const Customers = {
     }
 };
 
+let searchTimeout;
 window.searchCustomers = async (query) => {
-    const customers = await api.get(`/customers?q=${query}`);
-    document.querySelector('#customers-table tbody').innerHTML = Customers.renderRows(customers);
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(async () => {
+        const customers = await api.get(`/customers?q=${encodeURIComponent(query)}`);
+        document.querySelector('#customers-table tbody').innerHTML = Customers.renderRows(customers);
+    }, 300);
 };
 
 window.deleteCustomer = async (id) => {

@@ -62,9 +62,35 @@ func CreateCustomer(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(c)
 }
 
+func GetCustomerByID(w http.ResponseWriter, r *http.Request) {
+	idStr := chi.URLParam(r, "id")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid customer ID", http.StatusBadRequest)
+		return
+	}
+
+	var c models.Cliente
+	err = database.DB.QueryRow("SELECT id, nome, telefone, email, total_pedidos FROM clientes WHERE id = ?", id).
+		Scan(&c.ID, &c.Nome, &c.Telefone, &c.Email, &c.TotalPedidos)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			http.Error(w, "Customer not found", http.StatusNotFound)
+		} else {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+		}
+		return
+	}
+	json.NewEncoder(w).Encode(c)
+}
+
 func UpdateCustomer(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
-	id, _ := strconv.Atoi(idStr)
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid customer ID", http.StatusBadRequest)
+		return
+	}
 
 	var c models.Cliente
 	if err := json.NewDecoder(r.Body).Decode(&c); err != nil {
@@ -72,7 +98,7 @@ func UpdateCustomer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	_, err := database.DB.Exec("UPDATE clientes SET nome=?, telefone=?, email=? WHERE id=?",
+	_, err = database.DB.Exec("UPDATE clientes SET nome=?, telefone=?, email=? WHERE id=?",
 		c.Nome, c.Telefone, c.Email, id)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -84,7 +110,11 @@ func UpdateCustomer(w http.ResponseWriter, r *http.Request) {
 
 func DeleteCustomer(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
-	id, _ := strconv.Atoi(idStr)
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid customer ID", http.StatusBadRequest)
+		return
+	}
 
 	// Check if customer has orders
 	var count int
