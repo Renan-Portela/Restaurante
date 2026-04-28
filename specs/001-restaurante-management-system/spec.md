@@ -59,7 +59,7 @@ As a restaurant manager, I want to view various data reports (dish categories, s
 
 ### Edge Cases
 
-- What happens when a user attempts to delete a customer who has existing orders?
+- **Customer Deletion with Orders**: System MUST prevent deletion of a customer if they have associated orders in the database to preserve historical records.
 - How does the system handle concurrent order attempts for the last available portion of a dish?
 - How does the system handle fetching reports when the database has tens of thousands of orders (pagination/performance)?
 
@@ -73,15 +73,16 @@ As a restaurant manager, I want to view various data reports (dish categories, s
 - **FR-004**: System MUST calculate and automatically increment a customer's `total_pedidos` counter upon successful order completion.
 - **FR-005**: System MUST prevent ordering a dish if its `disponibilidade` is false.
 - **FR-006**: System MUST generate a detailed invoice for an order, including individual dish prices and the calculated total.
-- **FR-007**: System MUST provide a dashboard interface with central navigation to CRUDs, Orders, and Reports.
-- **FR-008**: System MUST provide dynamic search functionality within the display tables for dishes and customers.
+- **FR-007**: System MUST provide a dashboard interface acting as a central navigation hub with large, prominent buttons for quick access to CRUDs, Orders, and Reports.
+- **FR-008**: System MUST provide real-time dynamic search functionality that filters table results as the user types (de-bounced) for dishes and customers.
 - **FR-009**: System MUST pre-populate form fields when a user selects an item or customer to edit.
 - **FR-010**: System MUST display an order summary (selected customer, dishes, total price) before the user can finalize the order.
 - **FR-011**: System MUST generate a report listing dishes organized by their category.
 - **FR-012**: System MUST generate a report ranking the most sold dishes and the most active customers.
 - **FR-013**: System MUST generate a report showing the complete order history for a selected customer.
 - **FR-014**: System MUST generate a report listing all dishes currently marked as unavailable (out of stock).
-- **FR-015**: System MUST calculate total revenue (faturamento) over user-defined time intervals.
+- **FR-015**: System MUST calculate total revenue (faturamento) over user-defined time intervals, supporting both predefined periods (Today, This Week, This Month) and custom ranges via start/end date pickers.
+- **FR-016**: System MUST treat confirmed orders as final; they cannot be modified after finalization to maintain reporting integrity.
 
 ### Key Entities
 
@@ -103,4 +104,6 @@ As a restaurant manager, I want to view various data reports (dish categories, s
 - The system is designed for single-location restaurant use (no multi-tenant or multi-branch logic required).
 - The application will run on a local network or a single server, making a simple SQLite database appropriate for the concurrent load.
 - Authentication/Authorization (login screens, role-based access control) is out of scope for this MVP, as it was not specified in the requirements.
+- Time intervals for revenue calculation will be standard calendar ranges (e.g., daily, weekly, monthly).
+ss control) is out of scope for this MVP, as it was not specified in the requirements.
 - Time intervals for revenue calculation will be standard calendar ranges (e.g., daily, weekly, monthly).
