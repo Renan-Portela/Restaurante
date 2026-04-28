@@ -1,50 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: [NEW] -> 1.0.0
+- List of modified principles:
+    - [PRINCIPLE_1_NAME] -> I. Language & Architecture
+    - [PRINCIPLE_2_NAME] -> II. Data Management (SQLite)
+    - [PRINCIPLE_3_NAME] -> III. RESTful API & Business Logic
+    - [PRINCIPLE_4_NAME] -> IV. Interactive & Secure Frontend
+    - [PRINCIPLE_5_NAME] -> V. Reporting & Insights
+- Added sections: Security & Integrity, Performance & Clean Code
+- Removed sections: None
+- Templates requiring updates:
+    - .specify/templates/plan-template.md (✅ updated)
+    - .specify/templates/spec-template.md (✅ updated)
+    - .specify/templates/tasks-template.md (✅ updated)
+- Follow-up TODOs: None
+-->
+
+# Restaurante Management System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Language & Architecture
+Backend must be implemented in Go (Golang). Frontend must be a Single Page Application (SPA) or static pages using Vanilla HTML5, CSS3, and ES6+ JavaScript. No heavy external libraries. Code must be clean and modular.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Data Management (SQLite)
+SQLite must be used as the primary database. Backend must handle connections efficiently. Schema must include tables for Pratos (Dishes), Clientes (Customers), and Pedidos (Orders) with specific fields and relationships as defined in requirements. SQL injection prevention is mandatory.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. RESTful API & Business Logic
+Implement REST routes for CRUD operations for Dishes and Customers. Business logic must include: availability check before ordering, automatic order counter increment for customers, detailed invoice generation, and revenue calculation over defined intervals.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Interactive & Secure Frontend
+Frontend must be responsive and intuitive. It must include a Dashboard, dynamic search tables, and validated forms. Confirmation prompts are mandatory before any delete or update actions to ensure data integrity and prevent accidental loss.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Reporting & Insights
+System must provide specific reports: categorized dish lists, ranking of best-selling dishes and active customers, per-customer order history, and out-of-stock reports. Reports should be easily accessible via the Dashboard.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Security & Integrity
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Backend must validate all inputs. Frontend must provide immediate feedback on validation errors. Destructive actions (delete/update) MUST be gated by user confirmation dialogs. SQLite access must use parameterized queries to prevent SQL injection.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Performance & Clean Code
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Codebase must follow a modular structure. Backend must manage SQLite connections efficiently to prevent database locks or leaks. Frontend must avoid heavy frameworks, prioritizing performance and maintainability through vanilla web technologies.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development activities must align with these principles. The constitution is the foundational document for the project. Any deviations must be justified and documented. Amendments to this constitution require a version bump and updates to all dependent artifacts.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-04-27 | **Last Amended**: 2026-04-27

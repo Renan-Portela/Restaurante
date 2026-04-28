@@ -31,7 +31,12 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **I. Language & Architecture**: Go backend, Vanilla HTML/CSS/JS frontend?
+- [ ] **II. Data Management**: SQLite used? Efficient connection handling? Parameterized queries?
+- [ ] **III. RESTful API**: CRUD routes implemented? Availability check logic?
+- [ ] **IV. Secure Frontend**: Responsive? Validation? Delete/Update confirmation prompts?
+- [ ] **V. Reporting**: Categorized dishes, rankings, and history implemented?
+- [ ] **Security**: Input validation and SQL injection prevention addressed?
 
 ## Project Structure
 

@@ -1,9 +1,12 @@
-# Feature Specification: [FEATURE NAME]
+## Feature Specification: [FEATURE NAME]
 
 **Feature Branch**: `[###-feature-name]`  
 **Created**: [DATE]  
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
+
+**Compliance**: This feature MUST align with the **Restaurante Management System Constitution** (Go/SQLite/Vanilla JS).
+
 
 ## User Scenarios & Testing *(mandatory)*
 
